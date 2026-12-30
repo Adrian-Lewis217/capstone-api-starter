@@ -43,7 +43,6 @@ public class CategoryService
             return null;
         }
         // ID, Name, and Description to create a Category
-        existing.setCategoryId(category.getCategoryId());
         existing.setName(category.getName());
         existing.setDescription(category.getDescription());
 

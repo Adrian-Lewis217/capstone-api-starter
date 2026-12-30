@@ -38,4 +38,10 @@ public class ProfileService
 
         return profileRepository.save(existing);
     }
+
+    public Profile getByUserId(int userId) {
+        // Find the existing profile or throw 404 error if not found
+        return profileRepository.findById(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Profile doesn't exist"));
+    }
 }
