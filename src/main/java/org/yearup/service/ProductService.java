@@ -23,6 +23,7 @@ public class ProductService
                 ? productRepository.findByCategoryId(categoryId)
                 : productRepository.findAll();
 
+        // bug 1: .filter(Product::isFeatured) made it show only featured products
         return products.stream()
                        .filter(p -> minPrice == null || p.getPrice().compareTo(minPrice) >= 0)
                        .filter(p -> maxPrice == null || p.getPrice().compareTo(maxPrice) <= 0)
@@ -49,6 +50,7 @@ public class ProductService
     public Product update(int productId, Product product)
     {
         Product existing = productRepository.findById(productId).orElseThrow();
+        // bug 2: missing the setStock so it could not save the change
         existing.setName(product.getName());
         existing.setPrice(product.getPrice());
         existing.setCategoryId(product.getCategoryId());
