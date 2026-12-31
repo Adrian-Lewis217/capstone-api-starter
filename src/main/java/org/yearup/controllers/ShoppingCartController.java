@@ -33,7 +33,7 @@ public class ShoppingCartController
         User user = userService.getByUserName(userName);
         int userId = user.getId();
 
-        // use the shoppingCartService to get all items in the cart and return the cart
+        // use the shoppingCartService to get all items and return the user's cart
         return shoppingCartService.getByUserId(userId);
     }
 
@@ -45,6 +45,7 @@ public class ShoppingCartController
         User user = userService.getByUserName(userName);
         int userId = user.getId();
 
+        // Add user's products to cart
         shoppingCartService.addProduct(userId,productId);
         ShoppingCart saved = shoppingCartService.getByUserId(userId);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);

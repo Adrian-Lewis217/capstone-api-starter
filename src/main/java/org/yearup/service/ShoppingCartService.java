@@ -15,7 +15,6 @@ import java.util.List;
 @Service
 public class ShoppingCartService
 {
-    // a shopping cart is built from cart rows plus a product lookup for each row
     private final ShoppingCartRepository shoppingCartRepository;
     private final ProductService productService;
 
@@ -27,8 +26,6 @@ public class ShoppingCartService
 
     public ShoppingCart getByUserId(int userId)
     {
-        // load the user's cart rows, look up each product, and build the ShoppingCart
-
         // Finds the user's cart records
         List<CartItem> cartItems = shoppingCartRepository.findByUserId(userId);
 
@@ -38,7 +35,7 @@ public class ShoppingCartService
         // Find product through cart item's product id
         for (CartItem cartItem : cartItems) {
 
-            // Save the value of each product
+            // Find the product using the cartItem's product ID
             Product product = productService.getById(cartItem.getProductId());
 
             // Check if product exists and continue loop even if empty
@@ -58,9 +55,15 @@ public class ShoppingCartService
         return shoppingCart;
     }
 
-    // add additional methods here
+    public void addProduct(int userId, int productId) {
+        // Check if the Product exists
+        Product product = productService.getById(productId);
 
-    public CartItem addProduct(int userId, int productId) {
+        if (product == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "There is no Product with ID " + productId);
+        }
+
+        // Find the product in the user's cart
         CartItem existingItem = shoppingCartRepository.findByUserIdAndProductId(userId,productId);
 
         // If Item exist increase quantity, else create new item
@@ -77,10 +80,11 @@ public class ShoppingCartService
             // Assign the new cart
             existingItem = cartItem;
         }
-        return shoppingCartRepository.save(existingItem);
+        // Save the increase in quantity or changes to cartItem
+        shoppingCartRepository.save(existingItem);
     }
 
-    public CartItem updateProduct(int userId, int productId, int quantity) {
+    public void updateProduct(int userId, int productId, int quantity) {
         if (quantity < 1) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Quantity must be 1 or more");
         }
@@ -92,7 +96,7 @@ public class ShoppingCartService
         }
         // Update the quantity
         existingItem.setQuantity(quantity);
-        return shoppingCartRepository.save(existingItem);
+        shoppingCartRepository.save(existingItem);
     }
 
     @Transactional

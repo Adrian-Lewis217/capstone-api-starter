@@ -18,8 +18,8 @@ import java.util.List;
 @CrossOrigin
 public class CategoriesController
 {
-    private CategoryService categoryService;
-    private ProductService productService;
+    private final CategoryService categoryService;
+    private final ProductService productService;
 
 
     @Autowired
@@ -33,7 +33,7 @@ public class CategoriesController
     @PreAuthorize("permitAll()")
     public List<Category> getAll()
     {
-        // find and return all categories
+        // Find and Return All Categories
         return categoryService.getAllCategories();
     }
 
@@ -42,24 +42,22 @@ public class CategoriesController
     @PreAuthorize("permitAll()")
     public Category getById(@PathVariable int id)
     {
-        // get the category by id
+        // Get The Category By ID
         Category category = categoryService.getById(id);
 
-        // If there is no category that has this id
+        // If There is No Category That Has This ID
         if (category == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No category with id: " + id);
         }
         return category;
     }
 
-    // the url to return all products in category 1 would look like this
-    // http://localhost:8080/categories/1/products
     @GetMapping("{categoryId}/products")
+    @PreAuthorize("permitAll()")
     public List<Product> getProductsById(@PathVariable int categoryId)
     {
-        // get a list of product by categoryId
-        List<Product> products = productService.listByCategoryId(categoryId);
-        return products;
+        // Get A List of Product By categoryId
+        return productService.listByCategoryId(categoryId);
     }
 
     // POST Mapping Only For Admin
@@ -67,7 +65,7 @@ public class CategoriesController
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Category> addCategory(@RequestBody Category category)
     {
-        // insert the category and return it with status 201 Created
+        // Insert The Category and Return It With Status 201 Created
         Category added = categoryService.create(category);
         return ResponseEntity.status(HttpStatus.CREATED).body(added);
     }

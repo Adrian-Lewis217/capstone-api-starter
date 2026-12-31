@@ -50,7 +50,8 @@ public class ProductService
     public Product update(int productId, Product product)
     {
         Product existing = productRepository.findById(productId).orElseThrow();
-        // bug 2: missing the setStock so it could not save the change
+
+        // bug 2: missing a field for product called stock
         existing.setName(product.getName());
         existing.setPrice(product.getPrice());
         existing.setCategoryId(product.getCategoryId());

@@ -39,15 +39,12 @@ class ProductServiceTest {
         Product product2 = new Product(2,"next",new BigDecimal("20")
                 ,1,"Small game","games",9,false,"game.jpg");
         when(productRepository.findAll()).thenReturn(List.of(product1,product2));
-
         // Act
         List<Product> result = productService.search(null,null,null,null);
-
         // Assert
         assertEquals(2,result.size());
         assertEquals(product1, result.get(0));
         assertEquals(product2, result.get(1));
-
         verify(productRepository).findAll();
     }
 
